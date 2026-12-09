@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-lora-finetuning"
+version = "0.1.0"
+description = "LoRA fine-tuning pipeline for small open LLMs on Text-to-SQL and structured tasks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.3.0",
+    "transformers>=4.48.0",
+    "datasets>=3.0.0",
+    "peft>=0.13.0",
+    "trl>=0.14.0",
+    "accelerate>=1.0.0",
+    "PyYAML>=6.0.1",
+    "huggingface_hub>=0.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+lora-train = "lora_finetune.train:main"
+lora-eval = "lora_finetune.evaluate:main"
+lora-sql = "lora_finetune.sql_assistant:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

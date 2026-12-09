@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Hugging Face, models, checkpoints & outputs
+outputs/
+checkpoints/
+results/
+artifacts/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+.cache/
+huggingface_cache/
+
+# Logs & experiment tracking
+logs/
+wandb/
+*.log
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.*
