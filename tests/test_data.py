@@ -10,6 +10,7 @@ from lora_finetune.data import (
     format_sql_example,
     load_jsonl_records,
     parse_sql_user_prompt,
+    resolve_split_test_size,
     validate_messages_record,
 )
 
@@ -43,6 +44,13 @@ class TestData(unittest.TestCase):
             path.write_text("{not valid json}\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Invalid JSON on line 1"):
                 load_jsonl_records(path)
+
+    def test_resolve_split_test_size_handles_small_datasets(self) -> None:
+        self.assertIsNone(resolve_split_test_size(1, 0.1))
+        self.assertIsNone(resolve_split_test_size(4, 100))
+        self.assertEqual(resolve_split_test_size(50, 100), 0.1)
+        self.assertEqual(resolve_split_test_size(50, 10), 10)
+        self.assertEqual(resolve_split_test_size(20, 0.1), 0.1)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ Runs comfortably on free single-GPU environments such as **Google Colab (T4 16 G
 ```text
 llm-lora-finetuning/
 ├── configs/
+│   ├── custom-jsonl.yaml       # Custom company/financial JSONL dataset template
 │   ├── qwen2.5-0.5b-sql.yaml   # Fast baseline config (~2-4 min on T4)
 │   └── qwen2.5-1.5b-sql.yaml   # Higher-accuracy SQL config (~6-10 min on T4)
 ├── data/
@@ -76,10 +77,10 @@ Train on your own `.jsonl` file and optionally save a merged standalone model:
 
 ```bash
 python -m lora_finetune.train \
-  --config configs/qwen2.5-0.5b-sql.yaml \
+  --config configs/custom-jsonl.yaml \
   --data-jsonl data/sample_custom.jsonl \
   --epochs 3 \
-  --merge-to outputs/qwen2.5-0.5b-merged
+  --merge-to outputs/qwen2.5-1.5b-merged
 ```
 
 ### 3. Evaluate Before vs. After Training

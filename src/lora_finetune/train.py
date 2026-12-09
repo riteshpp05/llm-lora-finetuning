@@ -7,7 +7,7 @@ import inspect
 from pathlib import Path
 from typing import Any
 
-from lora_finetune.config import PipelineConfig, load_config
+from lora_finetune.config import PipelineConfig, apply_jsonl_override, load_config
 from lora_finetune.data import prepare_datasets
 from lora_finetune.modeling import attach_lora, load_base_model, load_tokenizer, merge_and_save
 
@@ -136,9 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg.model.model_id = args.model_id
     if args.epochs is not None:
         cfg.training.num_train_epochs = args.epochs
-    if args.data_jsonl is not None:
-        cfg.dataset.source = "jsonl"
-        cfg.dataset.data_files = str(args.data_jsonl)
+    apply_jsonl_override(cfg, args.data_jsonl)
     run_training(cfg, merge_dir=args.merge_to)
     return 0
 

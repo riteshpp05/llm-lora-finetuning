@@ -171,3 +171,13 @@ def load_config(path: str | Path) -> PipelineConfig:
     )
     validate_config(cfg)
     return cfg
+
+
+def apply_jsonl_override(cfg: PipelineConfig, data_jsonl: Path | None) -> None:
+    """Switch dataset config to a local JSONL file with a safe fractional test split."""
+    if data_jsonl is None:
+        return
+    if cfg.dataset.source != "jsonl" and isinstance(cfg.dataset.test_size, int):
+        cfg.dataset.test_size = 0.1
+    cfg.dataset.source = "jsonl"
+    cfg.dataset.data_files = str(data_jsonl)

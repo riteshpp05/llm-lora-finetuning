@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -99,6 +100,20 @@ def load_jsonl_records(path: str | Path) -> list[dict[str, list[dict[str, str]]]
     return records
 
 
+def resolve_split_test_size(
+    total_rows: int, configured_test_size: int | float
+) -> int | float | None:
+    """Return a valid `train_test_split` test size, or None when rows are too few."""
+    if total_rows <= 1 or not configured_test_size:
+        return None
+    if isinstance(configured_test_size, float):
+        test_count = math.ceil(total_rows * configured_test_size)
+        return configured_test_size if 1 <= test_count < total_rows else None
+    if configured_test_size >= total_rows:
+        return 0.1 if total_rows >= 10 else None
+    return configured_test_size
+
+
 def prepare_datasets(cfg: DatasetConfig) -> tuple[Any, Any | None]:
     """Load, normalize to `messages` format, and optionally split train/test datasets."""
     try:
@@ -137,7 +152,8 @@ def prepare_datasets(cfg: DatasetConfig) -> tuple[Any, Any | None]:
                 "Expected 'messages' or ('context', 'question', 'answer')."
             )
 
-    if cfg.test_size and len(dataset) > 1:
-        splits = dataset.train_test_split(test_size=cfg.test_size, seed=cfg.seed)
+    split_size = resolve_split_test_size(len(dataset), cfg.test_size)
+    if split_size is not None:
+        splits = dataset.train_test_split(test_size=split_size, seed=cfg.seed)
         return splits["train"], splits["test"]
     return dataset, None

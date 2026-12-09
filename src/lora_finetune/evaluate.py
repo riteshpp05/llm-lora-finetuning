@@ -6,7 +6,7 @@ import argparse
 import re
 from pathlib import Path
 
-from lora_finetune.config import load_config
+from lora_finetune.config import apply_jsonl_override, load_config
 from lora_finetune.data import parse_sql_user_prompt, prepare_datasets
 from lora_finetune.modeling import generate_reply, load_inference_model
 from lora_finetune.sql_assistant import check_sql_valid_for_schema, extract_sql
@@ -80,6 +80,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Trained LoRA adapter directory (defaults to training.adapter_dir from config).",
     )
+    parser.add_argument(
+        "--data-jsonl",
+        type=Path,
+        default=None,
+        help="Optional local JSONL dataset override.",
+    )
     parser.add_argument("--limit", type=int, default=25, help="Number of unseen rows to evaluate.")
     return parser
 
@@ -87,6 +93,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     cfg = load_config(args.config)
+    apply_jsonl_override(cfg, args.data_jsonl)
     _, test_dataset = prepare_datasets(cfg.dataset)
     if test_dataset is None or len(test_dataset) == 0:
         raise SystemExit("No test split available. Set dataset.test_size > 0 in config.")
