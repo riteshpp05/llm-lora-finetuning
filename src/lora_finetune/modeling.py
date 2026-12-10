@@ -50,7 +50,7 @@ def load_tokenizer(model_id: str, padding_side: str = "right") -> Any:
 def load_base_model(
     model_id: str,
     dtype: str = "float16",
-    device_map: str = "auto",
+    device_map: str | None = "auto",
 ) -> Any:
     """Load a pretrained causal LM base model."""
     _, AutoModelForCausalLM, *_ = _require_ml_deps()
@@ -86,10 +86,16 @@ def load_inference_model(
     model_id: str,
     adapter_dir: str | Path | None = None,
     dtype: str = "float16",
-    device_map: str = "auto",
+    device_map: str | None = "auto",
 ) -> tuple[Any, Any]:
     """Load a base model and optionally mount a saved LoRA adapter for inference."""
-    _, _, _, _, (PeftModel, _) = _require_ml_deps()
+    torch, _, _, _, (PeftModel, _) = _require_ml_deps()
+    if not torch.cuda.is_available():
+        if dtype == "float16":
+            dtype = "float32"
+        if device_map == "auto":
+            device_map = None
+
     tokenizer = load_tokenizer(model_id, padding_side="left")
     model = load_base_model(model_id, dtype=dtype, device_map=device_map)
     if adapter_dir is not None:

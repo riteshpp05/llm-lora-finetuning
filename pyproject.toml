@@ -17,6 +17,8 @@ dependencies = [
     "accelerate>=1.0.0",
     "PyYAML>=6.0.1",
     "huggingface_hub>=0.26.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +31,7 @@ dev = [
 lora-train = "lora_finetune.train:main"
 lora-eval = "lora_finetune.evaluate:main"
 lora-sql = "lora_finetune.sql_assistant:main"
+lora-web = "lora_finetune.web:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

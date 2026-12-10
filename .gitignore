@@ -26,6 +26,8 @@ artifacts/
 *.pt
 *.pth
 *.gguf
+*.zip
+qwen-sql-lora-adapter/
 .cache/
 huggingface_cache/
 
