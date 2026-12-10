@@ -1,5 +1,7 @@
 # llm-lora-finetuning
 
+[![CI](https://github.com/riteshpp05/llm-lora-finetuning/actions/workflows/ci.yml/badge.svg)](https://github.com/riteshpp05/llm-lora-finetuning/actions/workflows/ci.yml)
+
 End-to-end LoRA fine-tuning pipeline for small open-weight language models (`Qwen2.5-0.5B-Instruct`, `Qwen2.5-1.5B-Instruct`), built around a practical Text-to-SQL and read-only SQLite execution workflow.
 
 The main design choice here is keeping responsibilities split cleanly:
