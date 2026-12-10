@@ -9,6 +9,8 @@ The main design choice here is keeping responsibilities split cleanly:
 
 Runs comfortably on free single-GPU environments such as **Google Colab (T4 16 GB)** and **Kaggle Notebooks (T4 x2)**.
 
+![How This Text-to-SQL LoRA Project Works](docs/architecture.jpg)
+
 ---
 
 ## Project Layout
